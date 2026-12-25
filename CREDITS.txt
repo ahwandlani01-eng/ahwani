@@ -1,0 +1,3 @@
+Demo shoe: "Materials Variants Shoe" by Shopify, Khronos glTF Sample Assets, CC BY 4.0 (rendered to images).
+https://creativecommons.org/licenses/by/4.0/
+Font: Vazirmatn (SIL Open Font License). Background removal: ONNX Runtime Web (MIT), silueta / U2-Net (rembg).

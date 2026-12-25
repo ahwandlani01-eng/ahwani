@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b16"><meta name="robots" content="noindex"><title>TryMe 360°</title>
+<style>@font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--bg:#070b16;--card:#121a2c;--line:#263250;--ink:#f3f6ff;--mut:#a4b0cc;--ok:#35f06c;--blue:#1f6fff;--warn:#ffb84a}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{font-family:Vazirmatn,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ok);outline-offset:3px}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.logo{direction:ltr;font-size:29px;font-weight:800;letter-spacing:-.02em}.logo b{color:#4a92ff;font-weight:800}
+.ib{width:50px;height:50px;border-radius:17px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.btn{min-height:58px;border-radius:19px;padding:0 24px;display:flex;align-items:center;justify-content:center;gap:11px;font-size:17px;font-weight:700;background:var(--card);border:1px solid var(--line)}
+.btn.p{background:var(--blue);border-color:#5b9aff;box-shadow:0 10px 30px #1f6fff55}.btn:disabled{opacity:.5;cursor:default}
+canvas{touch-action:pan-y}
+
+body{height:100dvh;min-height:560px;display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);overflow-x:hidden}
+.top{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 18px 4px}.top{justify-content:space-between}
+.top .btn{min-height:50px;font-size:15px;padding:0 17px;border-radius:17px}
+.st{position:relative;min-height:0;display:grid;place-items:center;overflow:hidden}
+/* بازنە سەوزەکە لە ژێر کاڵاکە، گۆشەی ئێستا پیشان دەدات */
+.ring{position:absolute;left:50%;top:0;translate:-50% -64%;overflow:visible}
+#spin{position:absolute;inset:4px 8px 4%;}#spin canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}#spin canvas:active{cursor:grabbing}
+.tools{position:absolute;inset-inline-end:18px;top:10px;display:grid;gap:10px;z-index:2}
+.hint{position:absolute;bottom:8px;left:50%;translate:-50% 0;display:flex;gap:9px;align-items:center;padding:9px 17px;border-radius:99px;background:#121a2ce6;border:1px solid var(--line);font-size:14.5px;font-weight:600;white-space:nowrap;transition:opacity .4s;pointer-events:none}.hint.off{opacity:0}
+.ex{position:absolute;inset-inline-start:18px;top:10px;display:grid;gap:10px;z-index:2}.ex button{width:62px;height:62px;border-radius:17px;background:var(--card);border:1px solid var(--line);overflow:hidden;font-size:11px;font-weight:600;position:relative}.ex img{width:100%;height:100%;object-fit:cover;display:block}.ex span{position:absolute;inset:auto 0 0;background:#070b16cc}
+.inf{padding:10px 20px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:end;width:100%;max-width:640px;margin:auto}.inf h1{font-size:25px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}.inf .pr{font-size:23px;font-weight:800;color:var(--ok);white-space:nowrap}.inf small{color:var(--mut);font-size:14.5px}
+.inf .btn{grid-column:1/-1;margin-top:12px}
+.row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 20px calc(16px + env(safe-area-inset-bottom));max-width:100%;margin-inline:auto}.row::-webkit-scrollbar{display:none}
+.row button{flex:none;width:76px;height:76px;border-radius:19px;background:var(--card);border:2px solid var(--line);padding:5px}.row .on{border-color:var(--ok)}.row img{width:100%;height:100%;object-fit:contain;display:block;border-radius:12px}
+.big{position:fixed;inset:0;z-index:9;background:#070b16f2;display:grid;place-items:center;padding:20px}.big img{max-width:100%;max-height:86dvh;border-radius:22px}
+.del{color:var(--mut);font-size:14px;padding:8px 0;justify-self:start;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:900px) and (orientation:landscape){body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 400px;padding-inline:max(16px,(100vw - 1400px)/2)}.top{grid-column:1/-1;padding-top:18px}.st{grid-row:2/4;margin:10px 18px 18px}.inf{align-self:end;padding:26px;background:var(--card);border:1px solid var(--line);border-radius:28px;margin:0 0 14px}.inf h1{font-size:30px;grid-column:1/-1}.inf .pr{font-size:28px;grid-column:1/-1;margin-top:6px}.row{padding:0 0 20px;margin:0}}
+</style></head><body>
+<header class="top"><div class="logo">Try<b>Me</b></div><a class="btn p" href="scan.html"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="3"/></svg>سکانی نوێ</a></header>
+<main class="st"><svg class="ring" viewBox="0 0 400 120" aria-hidden="true"><ellipse cx="200" cy="60" rx="190" ry="52" fill="#35f06c0f" stroke="#35f06c" stroke-opacity=".32" stroke-width="3"/><path id="arc" fill="none" stroke="#35f06c" stroke-width="5" stroke-linecap="round" style="filter:drop-shadow(0 0 7px #35f06c)"/></svg>
+<div id="spin"></div><div class="ex" id="ex"></div><div class="tools"><button class="ib" id="zoom" aria-label="گەورەکردن"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg></button></div>
+<div class="hint" id="hint"><svg class="i" viewBox="0 0 24 24" style="width:21px"><path d="M4 12c0-3 4-5 8-5s8 2 8 5-4 5-8 5M12 17l3-3M12 17l3 3"/></svg>بە پەنجە بیسووڕێنەوە</div></main>
+<section class="inf"><h1 id="n"></h1><div class="pr" id="p"></div><small id="b"></small><a class="btn p" id="wa" target="_blank" rel="noopener">داواکردن لە واتسئاپ</a><button class="del" id="del" hidden>سڕینەوەی ئەم سکانە</button></section>
+<nav class="row" id="row" aria-label="کاڵاکان"></nav>
+<script src="data.js"></script><script src="store.js"></script><script src="spin.js"></script>
+<script>
+const $=q=>document.querySelector(q),ku=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]),money=n=>n?ku((+n).toLocaleString("en-US")).replace(/,/g,"،")+" د.ع":"";
+let L=[],now,urls=new Map();const url=b=>typeof b==="string"?b:(urls.has(b)||urls.set(b,URL.createObjectURL(b)),urls.get(b));
+const arc=t=>{const a=Math.PI/2,b=a+Math.max(.02,t)*Math.PI*2*.9999,P=q=>[(200+190*Math.cos(q)).toFixed(1),(60+52*Math.sin(q)).toFixed(1)];$("#arc").setAttribute("d",`M${P(a)}A190 52 0 ${t>.5?1:0} 1 ${P(b)}`)};
+/* بازنەکە ڕێک لە ژێر کاڵاکە دادەنێت */
+let low=.7;const under=()=>{const b=$("#spin").getBoundingClientRect(),o=$(".st").getBoundingClientRect(),z=Math.min(b.width,b.height),r=$(".ring");r.style.width=z*1.04+"px";r.style.top=b.top-o.top+(b.height-z)/2+z*low+"px"};new ResizeObserver(under).observe($("#spin"));
+async function base(p){try{const f=p.frames[0],b=await createImageBitmap(typeof f==="string"?await(await fetch(f)).blob():f),c=document.createElement("canvas");c.width=c.height=60;const x=c.getContext("2d");x.drawImage(b,0,0,60,60);const d=x.getImageData(0,0,60,60).data;let y=59;while(y>0){let n=0;for(let i=0;i<60;i++)if(d[(y*60+i)*4+3]>90)n++;if(n>4)break;y--}if(now!==p)return;$(".ring").style.visibility=d[3]>200&&y>57?"hidden":"";low=y/60;under()}catch{}}
+const spin=Spin($("#spin"),{on:arc,touch:()=>$("#hint").classList.add("off")});
+function open(p){now=p;$("#n").textContent=p.name;$("#p").textContent=money(p.price);$("#b").textContent=p.brand||"";$("#wa").href="https://wa.me/"+SHOP.whatsapp+"?text="+encodeURIComponent(`سڵاو، ئەم کاڵایەم دەوێت: ${p.name}${p.price?" | "+money(p.price):""}`);$("#del").hidden=p.demo;
+  $("#ex").innerHTML="";for(const[k,t]of[["over","سەرەوە"],["under","ژێرەوە"]])if(p[k]){const b=document.createElement("button");b.innerHTML=`<img alt=""><span>${t}</span>`;b.firstChild.src=url(p[k]);b.setAttribute("aria-label","وێنەی "+t);b.onclick=()=>{const d=document.createElement("div");d.className="big";d.innerHTML='<img alt="">';d.firstChild.src=url(p[k]);d.onclick=()=>d.remove();document.body.append(d)};$("#ex").append(b)}
+  [...$("#row").children].forEach((b,i)=>b.classList.toggle("on",L[i]===p));base(p);spin.set(p.frames,{loop:p.loop!==false})}
+async function start(){let m=[];try{m=await STORE360.all()}catch(e){console.warn(e)}L=[...m,...SHOP.products.map(p=>({...p,demo:true,frames:Array.from({length:p.count},(_,i)=>`images/${p.dir}/${String(i).padStart(2,"0")}.webp`)}))];
+  $("#row").innerHTML="";for(const p of L){const b=document.createElement("button");b.innerHTML='<img alt="">';b.firstChild.src=url(p.frames[0]);b.setAttribute("aria-label",p.name);b.onclick=()=>open(p);$("#row").append(b)}$("#row").hidden=L.length<2;
+  const id=new URLSearchParams(location.search).get("p");open(L.find(p=>p.id===id)||L[0])}
+$("#zoom").onclick=()=>$("#zoom").style.color=spin.zoom()?"var(--ok)":"";
+$("#del").onclick=async()=>{const b=$("#del");if(!b.dataset.y){b.dataset.y=1;b.textContent="دڵنیایت؟ دووبارە دایبگرە";setTimeout(()=>{delete b.dataset.y;b.textContent="سڕینەوەی ئەم سکانە"},3500);return}await STORE360.del(now.id);history.replaceState(null,"",location.pathname);delete b.dataset.y;b.textContent="سڕینەوەی ئەم سکانە";start()};
+start();
+</script></body></html>
